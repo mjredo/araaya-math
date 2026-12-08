@@ -1560,6 +1560,14 @@ const T4MID_TEST=[ // one-to-one with the teacher's "4.1 - 4.3 Practice Quiz" (N
  ["W4","t4_wp","feeback"],["W5","t4_wp","newval",{up:false,ctx:1}],["W6","t4_wp","newval",{up:true,ctx:0}],["W7","t4_wp","whole",{ctx:1}],["W8","t4_wp","newval",{up:false,ctx:0}],
  ["W9","t4_wp","capacity",{ctx:0}],["W10","t4_wp","commback"],["W11","t4_wp","newval",{up:true,ctx:1}],["W12","t4_wp","whole",{ctx:2}],["W13a","t4_wp","tip",{ctx:1,key:"W13"}],["W13b","t4_wp","tiptotal",{ctx:1,key:"W13"}],
  ["W14","t4_wp","pctoff"],["W15a","t4_wp","split",{ctx:1,ask:0,key:"W15"}],["W15b","t4_wp","split",{ctx:1,ask:2,key:"W15"}]];
+// Topic 4 Quiz 2 prep (lessons 4-4 to 4-6, test Tue Dec 8 2026). No teacher practice quiz yet: the practice test follows the lesson skills; re-lay out when it arrives.
+const T4Q2_FIRST=[["t4_change","inc"],["t4_change","dec"],["t4_change","new"],["t4_error","basic"],["t4_error","measure"],["t4_error","estimate"],
+ ["t4_markup","retail"],["t4_markup","sale"],["t4_markup","findpct"],["t4_markup","both"],["t4_markup","saletax"],["t4_original","sale"],["t4_original","markup"],
+ ["t4_interest","interest"],["t4_interest","total"],["t4_interest","months"],["t4_findrt","rate"],["t4_findrt","time"],["t4_findrt","principal"]];
+const T4Q2_TEST=[["1","t4_change","inc"],["2","t4_change","dec"],["3","t4_change","new",{up:true}],["4","t4_change","new",{up:false}],["5","t4_error","basic"],["6","t4_error","measure"],["7","t4_error","estimate"],
+ ["8","t4_markup","retail"],["9","t4_markup","sale"],["10","t4_markup","findpct",{up:true}],["11","t4_markup","findpct",{up:false}],["12","t4_markup","both"],["13","t4_markup","saletax"],["14","t4_original","sale"],["15","t4_original","markup"],
+ ["16","t4_interest","interest"],["17","t4_interest","total"],["18","t4_interest","months"],["19","t4_findrt","rate"],["20","t4_findrt","time"],["21","t4_findrt","principal"],
+ ["22","t4_change","inc",{p:150}],["23","t4_error","estimate"],["24","t4_original","sale"]];
 function midFirstSpecs(id){const L=(AM(id)||{}).firstL||T3MID_FIRST;return L.map(([g,v],i)=>({id:`r0-${i+1}`,label:String(i+1),gen:g,o:{v},seed:`${id}-first-${i}`}))}
 function midTestSpecs(id,no){const L=(AM(id)||{}).testL||T3MID_TEST;return L.map(([lab,g,v,x])=>({id:`r${no}-${lab}`,label:lab,gen:g,o:Object.assign({v},x||{}),seed:`${id}-r${no}-t-${(x&&x.key)||lab}`}))}
 
@@ -1571,7 +1579,7 @@ Object.assign(SK,{t4_pctof:"Percent of a number (incl. over 100% and under 1%)",
 Object.assign(LESSON,{t4_pctof:"4-1",t4_convert:"4-1",t4_prop:"4-2",t4_propword:"4-2",t4_eq:"4-3",t4_tax:"4-3",t4_change:"4-4",t4_error:"4-4",t4_markup:"4-5",t4_original:"4-5",t4_interest:"4-6",t4_findrt:"4-6"});
 Object.assign(VARS,{t4_pctof:["basic","over100","under1","word"],t4_convert:["todec","fromdec","tofrac"],t4_prop:["setup","whole","pct"],t4_propword:["whole","pct","part"],
  t4_eq:["write","whole","pct","word"],t4_tax:["tax","tip","commission"],t4_change:["inc","dec","new"],t4_error:["basic","measure","estimate"],
- t4_markup:["retail","sale","findpct"],t4_original:["sale","markup"],t4_interest:["interest","total","months"],t4_findrt:["rate","time","principal"]});
+ t4_markup:["retail","sale","findpct","both","saletax"],t4_original:["sale","markup"],t4_interest:["interest","total","months"],t4_findrt:["rate","time","principal"]});
 Object.assign(LESSON_SKILLS,{"4-1":["t4_pctof","t4_convert"],"4-2":["t4_prop","t4_propword"],"4-3":["t4_eq","t4_tax"],"4-4":["t4_change","t4_error"],"4-5":["t4_markup","t4_original"],"4-6":["t4_interest","t4_findrt"]});
 
 // ----- Topic 4 helpers -----
@@ -1756,6 +1764,15 @@ t4_markup(r,o){const v=o.v||pick(r,VARS.t4_markup);const it=pick(r,["lamp","jack
     return T4it("t4_markup",o.lvl||"Word",`A ${it} usually costs ${T4m(O)}. It is on sale for ${d}% off. What is the sale price?`,T4m(O-dc),[[T4m(dc),"That's the discount (the amount you save), not the sale price."],[T4m(O-d),`That takes off ${d} dollars, not ${d}%.`],[T4m(O+dc),"A markdown lowers the price."],[T4m(O-O*d/1000),`Check the decimal: ${d}% = ${fmt(d/100)}.`]],
       [stp(r,{p:"What do we find first?",good:`The discount: ${d}% of ${T4m(O)}`,bad:[[`${T4m(O)} − ${d}`,`${d}% is not ${d} dollars.`],[`${T4m(O)} ÷ ${d}`,"A percent of an amount means multiply by the decimal."]],t:`Discount = ${fmt(d/100)} × ${T4m(O)}.`,a:"Discount = $?",ans:dc}),
        stp(r,{p:"What do we do with the discount?",good:"Subtract it from the original price",bad:[["Add it to the original price","On sale means you pay less."],["Nothing. The discount is the sale price","The discount is what you save, not what you pay."]],t:`Sale price = ${T4m(O)} − discount. (Shortcut: ${100-d}% of the original.)`})],r)}
+  if(v==="both"){const C=o.C??pick(r,[20,24,30,40,50,60,80,36,48,120]),m=o.m??pick(r,[25,40,50,60,75,100]),d=o.d??pick(r,[10,20,25,30,40,15].filter(x=>x!==m)),R=T4c(C*(1+m/100)),dc=T4c(R*d/100),F=T4c(R-dc);
+    return T4it("t4_markup",o.lvl||"Challenge",`A store pays ${T4m(C)} for a ${it}. It marks up the price by ${m}%. Later, the ${it} goes on sale for ${d}% off the marked-up price. What is the sale price?`,T4m(F),[[T4m(R),`That's the marked-up price. Then take ${d}% off it.`],[T4m(C*(1+(m-d)/100)),`You can't just do ${m}% − ${d}%. The ${d}% is taken off the BIGGER marked-up price.`],[T4m(C*(1-d/100)),"That takes the discount off the cost. Mark the price up first."],[T4m(R-d),`That takes off ${d} dollars, not ${d}%.`]],
+      [stp(r,{p:"What do we find first?",good:`The marked-up (retail) price: ${T4m(C)} + ${m}% of ${T4m(C)}`,bad:[[`${m}% − ${d}% = ${m-d}%`,"The two percents are of different amounts, so we can't combine them."],[`${d}% of ${T4m(C)}`,"The sale happens after the markup. Find the retail price first."]],t:`Retail = ${T4m(C)} × ${fmt(RD(1+m/100))} (that's ${100+m}% of the cost).`,a:"Retail price = $?",ans:R,tol:0.011}),
+       stp(r,{p:`The ${d}% discount is ${d}% of which price?`,good:`The retail price, ${T4m(R)}`,bad:[[`The cost, ${T4m(C)}`,"The sale is off the price on the tag, which is the marked-up price."],["100","Percents are of an amount, not of 100."]],t:`Discount = ${fmt(d/100)} × ${T4m(R)}, then subtract it. (Shortcut: ${100-d}% of ${T4m(R)}.)`,a:"Sale price = $?",ans:F,tol:0.011})],r)}
+  if(v==="saletax"){const O=o.O??pick(r,[40,50,60,80,120,25,48,90,150,200]),d=o.d??pick(r,[10,20,25,30,40,15,50]),t=o.t??pick(r,[5,6,7,8,9.5,10,7.5]),S=T4c(O*(1-d/100)),tx=T4c(S*t/100),F=T4c(S+tx);
+    const bad=[[T4m(S),"That's the sale price before tax. Add the tax."],[T4m(O*(1-(d-t)/100)),`You can't just do ${d}% − ${fmt(t)}%. Take the discount first, then add tax on the sale price.`],[T4m(S+t),`That adds ${fmt(t)} dollars, not ${fmt(t)}%.`],[T4m(O+O*t/100),"That forgets the discount."]].filter(b=>Math.abs(plain(b[0]).replace(/[^0-9.]/g,"")-F)>0.004);
+    return T4it("t4_markup",o.lvl||"Word",`A ${it} costs ${T4m(O)}. It is on sale for ${d}% off, and there is ${/^(8|11|18|80)/.test(fmt(t))?"an":"a"} ${fmt(t)}% sales tax on the sale price. What is the total cost?`,T4m(F),bad,
+      [stp(r,{p:"What do we find first?",good:`The sale price: ${T4m(O)} minus ${d}% of ${T4m(O)}`,bad:[[`The tax on ${T4m(O)}`,"Tax is charged on what you actually pay, the sale price."],[`${d}% − ${fmt(t)}%`,"The percents are of different amounts."]],t:`Sale price = ${T4m(O)} × ${fmt(RD(1-d/100))} (that's ${100-d}% of the price).`,a:"Sale price = $?",ans:S,tol:0.011}),
+       stp(r,{p:"Now what do we do with the tax?",good:`Find ${fmt(t)}% of the sale price and add it`,bad:[[`Subtract ${fmt(t)}% of the sale price`,"Tax is added to the price."],[`Add ${fmt(t)} dollars`,`${fmt(t)}% is a percent of the price, not ${fmt(t)} dollars.`]],t:`Tax = ${fmt(t/100)} × ${T4m(S)}; total = sale price + tax.`,a:"Total = $?",ans:F,tol:0.011})],r)}
   const up=o.up??r()<0.5,lo=o.C??pick(r,[20,40,60,80,25,50,120,16,48]),p=o.p??pick(r,up?[25,40,50,60,75,20,30]:[10,20,25,30,40,50,15]);let a,b,q;
   if(up){a=lo;b=RD(lo*(1+p/100));q=`A store pays ${T4m(a)} for a ${it} and sells it for ${T4m(b)}. What is the percent markup?`}
   else{a=lo;b=RD(lo*(1-p/100));q=`A ${it} that was ${T4m(a)} is now on sale for ${T4m(b)}. What is the percent markdown (discount)?`}
@@ -4482,6 +4499,7 @@ for(const T of COURSE){const L=T.lessons.map(l=>l[0]);
   ASSESS.push({id:`T${T.t}-Q2`,topic:T.t,kind:"quiz",name:`Topic ${T.t} Quiz 2`,lessons:T.q2,n:20,min:30});
   ASSESS.push({id:`T${T.t}-CH`,topic:T.t,kind:"chapter",name:`Topic ${T.t} Chapter Test`,lessons:L,n:25,min:40})}
 ASSESS.push({id:"T4-MID",topic:4,kind:"mid",card:"Mid-Chapter Test",name:"Topic 4 Mid-Chapter Test",lessons:["4-1","4-2","4-3"],span:"4-1 to 4-3",teacher:"the teacher\u2019s 4.1\u20134.3 Practice Quiz",firstL:T4MID_FIRST,testL:T4MID_TEST,n:T4MID_TEST.length,first:T4MID_FIRST.length,min:60,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-11-20"});
+ASSESS.push({id:"T4-Q2X",topic:4,kind:"mid",card:"Quiz 4.4\u20134.6 prep",name:"Topic 4 Quiz 4.4\u20134.6",lessons:["4-4","4-5","4-6"],span:"4-4 to 4-6",teacher:"a 4.4\u20134.6 quiz (percent change and error, markup and markdown, simple interest)",firstL:T4Q2_FIRST,testL:T4Q2_TEST,n:T4Q2_TEST.length,first:T4Q2_FIRST.length,min:45,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-12-08"});
 ASSESS.push({id:"T3-CHX",topic:3,kind:"mid",card:"Chapter Test prep",name:"Topic 3 Chapter Test",lessons:["3-1","3-2","3-3","3-4","3-5","3-6"],span:"3-1 to 3-6",teacher:"the 3.1–3.5 practice quiz, plus lesson 3-6 problems",firstL:T3CH_FIRST,testL:T3CH_TEST,n:T3CH_TEST.length,first:T3CH_FIRST.length,min:45,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-11-13"});
 ASSESS.push({id:"T3-MID",topic:3,kind:"mid",card:"Mid-Chapter Test",span:"3-1 to 3-5",teacher:"the teacher's Practice Quiz 3.1–3.5",firstL:T3MID_FIRST,testL:T3MID_TEST,name:"Topic 3 Mid-Chapter Test",lessons:["3-1","3-2","3-3","3-4","3-5"],n:T3MID_TEST.length,first:T3MID_FIRST.length,min:40,need:2,strNeed:2,retests:3,timeRef:true});
 ASSESS.push({id:"T2-WU",topic:2,kind:"warmup",name:"Unit 2 Warm-up",lessons:COURSE.find(t=>t.t===2).lessons.map(l=>l[0]),n:10,min:15});
@@ -4783,8 +4801,8 @@ function renderCourse(){
     <div class="arow">${cums.filter(a=>STORE[a.id]).map(a=>{const s=statusOf(a.id);return`<button class="acard" data-open="${a.id}"><span class="aname">${a.name}</span><span class="st ${s.cls}">${s.txt}</span></button>`}).join("")}</div></section>`;
   document.getElementById("course").innerHTML=h}
 
-// ---------- Test prep panel: follows the newest prep assessment (Topic 4 Mid-Chapter Test, Fri Nov 20 2026) ----------
-const PREP_ID="T4-MID";
+// ---------- Test prep panel: follows the newest prep assessment (Topic 4 Quiz 4.4–4.6, Tue Dec 8 2026) ----------
+const PREP_ID="T4-Q2X";
 function midInfo(){const st=STORE[PREP_ID];const R=(st&&st.rounds)||[];
   const firstPerfect=!!(R[0]&&R[0].finishedAt&&roundStats(0,st,PREP_ID).perfect);
   return{firstDone:!!(R[0]&&R[0].finishedAt),strDone:R.some(x=>x.type==="test")||firstPerfect||!!(st&&(st.sstreak||0)>=2),test1:!!(st&&(st.streak>=1||st.proficient)),ready:!!(st&&st.proficient)}}
@@ -4799,6 +4817,7 @@ function renderPrep(){const el=document.getElementById("prep");if(!el)return;con
   const dl=new Date(a.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
   el.innerHTML=`<div class="prephead"><span class="tnum">${a.name} prep</span><span class="tname">Lessons ${a.span} · test ${dl}</span></div><ol class="plan">${steps.map((d,k)=>{const done=d.done(i),now=k===cur;
     return`<li class="${done?"done":now?"now":""}"><span class="pday">Step ${k+1}</span><span class="pgoal">${d.goal}</span><span class="pact">${done?"✓ Done":now?(CUR===PREP_ID?"← now":`<button class="btn sm" data-open="${PREP_ID}">Start</button>`):""}</span></li>`}).join("")}</ol>`}
+if(!lsGet("mathlab3:t4q2x-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t4q2x-intro",1);lsSet("mathlab3:t4quiz-intro",1);lsSet("mathlab3:t4mid-intro",1);lsSet("mathlab3:t3chx-intro",1);lsSet("mathlab3:t3mid-intro",1)}
 if(!lsGet("mathlab3:t4quiz-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t4quiz-intro",1)}
 if(!lsGet("mathlab3:t4mid-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t4mid-intro",1);lsSet("mathlab3:t3chx-intro",1);lsSet("mathlab3:t3mid-intro",1)}
 loadLocal();fixT4();open(CUR);render();
