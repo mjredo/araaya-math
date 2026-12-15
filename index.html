@@ -1571,6 +1571,16 @@ const T4Q2_TEST=[ // teacher's sections: #1–12 percent change, #13–18 markup
  ["9","t4_markup","sellq"],["10","t4_markup","sellq"],["11","t4_markup","sellq"],["12","t4_markup","saleq"],["13","t4_markup","saleq"],["14","t4_markup","saleq"],
  ["15","t4_markup","mtax"],["16","t4_markup","mtax"],["17","t4_markup","dtax"],["18","t4_markup","dtax"],["19","t4_markup","mdtax"],["20","t4_markup","mdtax"],
  ["21","t4_interest","endbal"],["22","t4_interest","endbal"],["23","t4_interest","endbal"],["24","t4_compound","annual"],["25","t4_compound","annual"],["26","t4_compound","annual"]];
+// Topic 5 Quiz 5.1–5.4 prep (lessons 5-1 to 5-4, quiz Thu Dec 17 2026). No teacher practice quiz yet: assessment = every 5-1..5-4 question style; practice test grouped by lesson like a class quiz. Re-lay out if the teacher's practice quiz arrives.
+const T5Q1_FIRST=[["t5_evalexpr","int"],["t5_evalexpr","rational"],["t5_evalexpr","word"],["t5_writeexpr","phrase"],["t5_writeexpr","word"],["t5_writeexpr","parts"],
+ ["t5_props","name"],["t5_props","mult"],["t5_props","add"],["t5_equivpair","which"],["t5_equivpair","test"],
+ ["t5_liketerms","pick"],["t5_liketerms","not"],["t5_combine","int"],["t5_combine","rational"],["t5_combine","twovar"],["t5_combine","word"],
+ ["t5_expand","int"],["t5_expand","frac"],["t5_expand","word"],["t5_expandsimp","plus"],["t5_expandsimp","minus"]];
+const T5Q1_TEST=[ // 5-1: #1–7 · 5-2: #8–12 · 5-3: #13–18 · 5-4: #19–24
+ ["1","t5_evalexpr","int"],["2","t5_evalexpr","rational"],["3","t5_evalexpr","word"],["4","t5_writeexpr","phrase"],["5","t5_writeexpr","phrase"],["6","t5_writeexpr","word"],["7","t5_writeexpr","parts"],
+ ["8","t5_props","name"],["9","t5_props","mult"],["10","t5_props","add"],["11","t5_equivpair","which"],["12","t5_equivpair","test"],
+ ["13","t5_liketerms","pick"],["14","t5_liketerms","not"],["15","t5_combine","int"],["16","t5_combine","rational"],["17","t5_combine","twovar"],["18","t5_combine","word"],
+ ["19","t5_expand","int"],["20","t5_expand","int"],["21","t5_expand","frac"],["22","t5_expand","word"],["23","t5_expandsimp","plus"],["24","t5_expandsimp","minus"]];
 function midFirstSpecs(id){const L=(AM(id)||{}).firstL||T3MID_FIRST;if(L.length&&G[L[0][1]])return L.map(([lab,g,v,x])=>({id:`r0-${lab}`,label:lab,gen:g,o:Object.assign({v},x||{}),seed:`${id}-first-${(x&&x.key)||lab}`}));return L.map(([g,v,x],i)=>({id:`r0-${i+1}`,label:String(i+1),gen:g,o:Object.assign({v},x||{}),seed:`${id}-first-${i}`}))}
 function midTestSpecs(id,no){const L=(AM(id)||{}).testL||T3MID_TEST;return L.map(([lab,g,v,x])=>({id:`r${no}-${lab}`,label:lab,gen:g,o:Object.assign({v},x||{}),seed:`${id}-r${no}-t-${(x&&x.key)||lab}`}))}
 
@@ -4663,6 +4673,7 @@ for(const T of COURSE){const L=T.lessons.map(l=>l[0]);
   ASSESS.push({id:`T${T.t}-Q1`,topic:T.t,kind:"quiz",name:`Topic ${T.t} Quiz 1`,lessons:T.q1,n:20,min:30});
   ASSESS.push({id:`T${T.t}-Q2`,topic:T.t,kind:"quiz",name:`Topic ${T.t} Quiz 2`,lessons:T.q2,n:20,min:30});
   ASSESS.push({id:`T${T.t}-CH`,topic:T.t,kind:"chapter",name:`Topic ${T.t} Chapter Test`,lessons:L,n:25,min:40})}
+ASSESS.push({id:"T5-Q1X",topic:5,kind:"mid",card:"Quiz 5.1\u20135.4 prep",name:"Topic 5 Quiz 5.1\u20135.4",lessons:["5-1","5-2","5-3","5-4"],span:"5-1 to 5-4",teacher:"a class-style 5.1\u20135.4 quiz",firstL:T5Q1_FIRST,testL:T5Q1_TEST,n:T5Q1_TEST.length,first:T5Q1_FIRST.length,min:40,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-12-17"});
 ASSESS.push({id:"T4-MID",topic:4,kind:"mid",card:"Mid-Chapter Test",name:"Topic 4 Mid-Chapter Test",lessons:["4-1","4-2","4-3"],span:"4-1 to 4-3",teacher:"the teacher\u2019s 4.1\u20134.3 Practice Quiz",firstL:T4MID_FIRST,testL:T4MID_TEST,n:T4MID_TEST.length,first:T4MID_FIRST.length,min:60,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-11-20"});
 ASSESS.push({id:"T4-CHR",topic:4,kind:"mid",card:"Chapter Test prep",name:"Topic 4 Chapter Test (4.1\u20134.6)",lessons:["4-1","4-2","4-3","4-4","4-5","4-6"],span:"4-1 to 4-6",teacher:"the teacher\u2019s Pre-Algebra Review: Lessons 4.1 to 4.6",firstL:T4CH_TEST,testL:T4CH_TEST,n:T4CH_TEST.length,first:T4CH_TEST.length,min:60,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-12-11"});
 ASSESS.push({id:"T4-Q2X",topic:4,kind:"mid",card:"Quiz 4.4\u20134.6 prep",name:"Topic 4 Quiz 4.4\u20134.6",lessons:["4-4","4-5","4-6"],span:"4-4 to 4-6",teacher:"the teacher\u2019s 4.4\u20134.6 Practice Quiz",firstL:T4Q2_FIRST,testL:T4Q2_TEST,n:T4Q2_TEST.length,first:T4Q2_FIRST.length,min:45,need:2,strNeed:2,retests:3,timeRef:true,date:"2026-12-08"});
@@ -4967,8 +4978,8 @@ function renderCourse(){
     <div class="arow">${cums.filter(a=>STORE[a.id]).map(a=>{const s=statusOf(a.id);return`<button class="acard" data-open="${a.id}"><span class="aname">${a.name}</span><span class="st ${s.cls}">${s.txt}</span></button>`}).join("")}</div></section>`;
   document.getElementById("course").innerHTML=h}
 
-// ---------- Test prep panel: follows the newest prep assessment (Topic 4 Quiz 4.4–4.6, Tue Dec 8 2026) ----------
-const PREP_ID="T4-CHR";
+// ---------- Test prep panel: follows the newest prep assessment (Topic 5 Quiz 5.1–5.4, Thu Dec 17 2026) ----------
+const PREP_ID="T5-Q1X";
 function midInfo(){const st=STORE[PREP_ID];const R=(st&&st.rounds)||[];
   const firstPerfect=!!(R[0]&&R[0].finishedAt&&roundStats(0,st,PREP_ID).perfect);
   return{firstDone:!!(R[0]&&R[0].finishedAt),strDone:R.some(x=>x.type==="test")||firstPerfect||!!(st&&(st.sstreak||0)>=2),test1:!!(st&&(st.streak>=1||st.proficient)),ready:!!(st&&st.proficient)}}
@@ -4983,6 +4994,7 @@ function renderPrep(){const el=document.getElementById("prep");if(!el)return;con
   const dl=new Date(a.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
   el.innerHTML=`<div class="prephead"><span class="tnum">${a.name} prep</span><span class="tname">Lessons ${a.span} · test ${dl}</span></div><ol class="plan">${steps.map((d,k)=>{const done=d.done(i),now=k===cur;
     return`<li class="${done?"done":now?"now":""}"><span class="pday">Step ${k+1}</span><span class="pgoal">${d.goal}</span><span class="pact">${done?"✓ Done":now?(CUR===PREP_ID?"← now":`<button class="btn sm" data-open="${PREP_ID}">Start</button>`):""}</span></li>`}).join("")}</ol>`}
+if(!lsGet("mathlab3:t5q1x-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t5q1x-intro",1);lsSet("mathlab3:t4chr-intro",1);lsSet("mathlab3:t4q2x-intro",1);lsSet("mathlab3:t4quiz-intro",1);lsSet("mathlab3:t4mid-intro",1);lsSet("mathlab3:t3chx-intro",1);lsSet("mathlab3:t3mid-intro",1)}
 if(!lsGet("mathlab3:t4chr-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t4chr-intro",1);lsSet("mathlab3:t4q2x-intro",1);lsSet("mathlab3:t4quiz-intro",1);lsSet("mathlab3:t4mid-intro",1);lsSet("mathlab3:t3chx-intro",1);lsSet("mathlab3:t3mid-intro",1)}
 if(!lsGet("mathlab3:t4q2x-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t4q2x-intro",1);lsSet("mathlab3:t4quiz-intro",1);lsSet("mathlab3:t4mid-intro",1);lsSet("mathlab3:t3chx-intro",1);lsSet("mathlab3:t3mid-intro",1)}
 if(!lsGet("mathlab3:t4quiz-intro")){lsSet("mathlab3:current",PREP_ID);lsSet("mathlab3:t4quiz-intro",1)}
