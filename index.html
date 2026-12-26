@@ -1571,6 +1571,15 @@ const T4Q2_TEST=[ // teacher's sections: #1–12 percent change, #13–18 markup
  ["9","t4_markup","sellq"],["10","t4_markup","sellq"],["11","t4_markup","sellq"],["12","t4_markup","saleq"],["13","t4_markup","saleq"],["14","t4_markup","saleq"],
  ["15","t4_markup","mtax"],["16","t4_markup","mtax"],["17","t4_markup","dtax"],["18","t4_markup","dtax"],["19","t4_markup","mdtax"],["20","t4_markup","mdtax"],
  ["21","t4_interest","endbal"],["22","t4_interest","endbal"],["23","t4_interest","endbal"],["24","t4_compound","annual"],["25","t4_compound","annual"],["26","t4_compound","annual"]];
+// Teacher’s 5.1–5.4 review layout (for the Topic 5 chapter test / cumulative prep). Laid out one to one from the teacher's "Review for the Quiz, Lessons 5.1 to 5.3" (#1–25) plus 10 of the 20 problems on the 5.4 "Assignment" (simplify with the distributive property), received Dec 16.
+const T5Q1T_TEST=[
+ ["1","t5q_eval","dec"],["2","t5q_eval","frac"],["3","t5q_eval","two",{plus:false}],["4","t5q_eval","fracsum"],["5","t5q_eval","fracx"],["6","t5q_eval","two",{plus:true}],
+ ["7","t5q_write","group"],["8","t5q_write","assoc"],["9","t5q_write","two"],["10","t5q_write","reorder"],["11","t5q_write","paren"],["12","t5q_write","fracgroup"],
+ ["13","t5q_combine","three"],["14","t5q_combine","const"],["15","t5q_combine","negfrac"],["16","t5q_combine","dec2"],
+ ["17","t5q_expand","bin",{neg:false}],["18","t5q_expand","bin",{neg:true}],["19","t5q_expand","tri",{k:5}],["20","t5q_expand","tri",{k:-7}],["21","t5q_expand","var"],["22","t5q_expand","negin"],
+ ["23","t5q_write","select2"],["24","t5q_write","model"],["25","t5q_eval","word"],
+ ["A1","t5q_simp","cplus"],["A2","t5q_simp","vafter"],["A3","t5q_simp","vbefore"],["A4","t5q_simp","negk"],["A5","t5q_simp","minus"],
+ ["A6","t5q_simp","cplus"],["A7","t5q_simp","vbefore"],["A8","t5q_simp","negk"],["A9","t5q_simp","minus"],["A10","t5q_simp","vafter"]];
 // Topic 5 Quiz 5.1–5.4 prep (lessons 5-1 to 5-4, quiz Thu Dec 17 2026). No teacher practice quiz yet: assessment = every 5-1..5-4 question style; practice test grouped by lesson like a class quiz. Re-lay out if the teacher's practice quiz arrives.
 const T5Q1_FIRST=[["t5_evalexpr","int"],["t5_evalexpr","rational"],["t5_evalexpr","word"],["t5_writeexpr","phrase"],["t5_writeexpr","word"],["t5_writeexpr","parts"],
  ["t5_props","name"],["t5_props","mult"],["t5_props","add"],["t5_equivpair","which"],["t5_equivpair","test"],
@@ -2194,7 +2203,143 @@ t5_equivctx(r,o){const v=o.v||pick(r,VARS.t5_equivctx);
   const NE=[[`${k}(x + ${b}) and ${k}x + ${b}`,`The ${k} multiplies BOTH terms inside the parentheses.`],[`${c} − (x + ${b}) and ${c} − x + ${b}`,"Subtracting a group subtracts every term in it."],[`${a}x + ${b} and ${a+b}x`,"x-terms and constants aren't like terms."],[`−${k}(x − ${b}) and −${k}x − ${k*b}`,"A negative times a negative is positive."]];
   return item("t5_equivctx","Challenge","Which pair of expressions is equivalent?",EQ[o.e??int(r,0,3)],shuffle(r,NE),
     [stp(r,{p:"How can we check whether two expressions are equivalent?",good:"Simplify the first one (distribute, combine like terms) and compare",bad:[["See if they use the same numbers","Expressions with the same numbers can still be different."],["Count the terms","Equivalent expressions can have different numbers of terms."]],t:"Or substitute a value like x = 1 into both. If they give different values, they're not equivalent.",a:`Does ${k}(x + ${b}) equal ${k}x + ${b}?`,kind:"choice",opts:["Yes","No"],ans:1})],r)},
+});// ===== Topic 5 quiz-review styles (teacher's "Review for the Quiz 5.1–5.3" + 5.4 Assignment, received Dec 16) =====
+const FRs=(p,q)=>`<sup>${p}</sup>&frasl;<sub>${q}</sub>`;
+const frB=x=>{for(let d=1;d<=5000;d++){const n=Math.round(x*d);if(Math.abs(n-x*d)<1e-6)return[n,d]}return[x,1]};
+const MX=x=>{x=RD(x);if(isI(x))return fmt(Math.round(x));const[n,d]=frB(x),s=n<0?"−":"",a=Math.abs(n),w=Math.floor(a/d);return s+(w?w:"")+FRs(a-w*d,d)};
+const evalPlan=(r,prod,prodLab,rest,ans,restLab)=>[stp(r,{p:"After replacing the variable with its value, what comes first?",good:"Multiply first (order of operations)",bad:[["Add or subtract first","Multiplication comes before addition and subtraction."],["Work left to right no matter what","Multiplying always comes before adding or subtracting."]],t:"A number written next to a variable means multiply.",a:prodLab,ans:prod}),
+  stp(r,{p:"Now finish it.",good:"Do the addition or subtraction that's left",bad:[["Multiply again","The multiplying is done. What's left is the + or −."],["Stop here","There's still a term to add or subtract."]],a:restLab,ans})];
+Object.assign(SK,{t5q_eval:"Evaluating expressions (quiz review)",t5q_write:"Writing equivalent expressions (quiz review)",t5q_combine:"Combining like terms (quiz review)",t5q_expand:"Expanding with the Distributive Property (quiz review)",t5q_simp:"Distribute, then combine like terms"});
+Object.assign(LESSON,{t5q_eval:"5-1",t5q_write:"5-2",t5q_combine:"5-3",t5q_expand:"5-4",t5q_simp:"5-4"});
+Object.assign(VARS,{t5q_eval:["dec","frac","two","fracsum","fracx","word"],t5q_write:["group","assoc","two","reorder","paren","fracgroup","select2","model"],t5q_combine:["three","const","negfrac","dec2"],t5q_expand:["bin","tri","var","negin"],t5q_simp:["cplus","vafter","vbefore","negk","minus"]});
+["5-1","5-2","5-3","5-4"].forEach((l,i)=>LESSON_SKILLS[l].push(...[["t5q_eval"],["t5q_write"],["t5q_combine"],["t5q_expand","t5q_simp"]][i]));
+Object.assign(G,{
+t5q_eval(r,o){const v=o.v||pick(r,VARS.t5q_eval);
+  if(v==="dec"){const a=int(r,2,9),x=pick(r,[1.2,0.4,2.5,3.6,0.8,1.5,2.4,0.6]),b=int(r,1,9),p=RD(a*x),ans=RD(p-b);
+    return item("t5q_eval","Basic",`Evaluate ${a}x − ${b} when x = ${fmt(x)}.`,fmt(ans),[[fmt(RD(p+b)),"The expression subtracts "+b+"."],[fmt(RD(a+x-b)),`${a}x means ${a} times x, not ${a} plus x.`],[fmt(RD(a*(x-b))),"Multiply first, then subtract."],[fmt(RD(a*x*10-b)),"Check the decimal point when you multiply."]],
+      evalPlan(r,p,`${a} × ${fmt(x)} = ?`,0,ans,`${fmt(p)} − ${b} = ?`),r)}
+  if(v==="frac"){const[p,q]=pick(r,[[2,5],[3,4],[2,3],[3,5],[5,6],[3,8]]),m=int(r,1,6),x=q*m,b=int(r,1,9),pr=p*m,ans=pr-b;
+    return item("t5q_eval","Basic",`Evaluate ${FRs(p,q)}x − ${b} when x = ${x}.`,fmt(ans),[[fmt(pr+b),"The expression subtracts "+b+"."],[fmt(p*x-b),`${FRs(p,q)} of ${x} means divide by ${q} AND multiply by ${p}.`],[N(RD(x*q/p-b),"f"),`Multiply by ${FRs(p,q)}; don't divide by it.`],[fmt(m-b),`After dividing by ${q}, still multiply by ${p}.`]],
+      [stp(r,{p:`How do we find ${FRs(p,q)} of ${x}?`,good:`Divide ${x} by ${q}, then multiply by ${p}`,bad:[[`Multiply ${x} by ${p} only`,`The ${q} on the bottom means divide too.`],[`Divide ${x} by ${p}`,`The bottom number (${q}) is what we divide by.`]],t:`${FRs(p,q)} × ${x} = ${x} ÷ ${q} × ${p}.`,a:`${x} ÷ ${q} = ?`,ans:m}),
+       stp(r,{p:"Next?",good:`Multiply by ${p}`,bad:[["Subtract now",`Finish ${FRs(p,q)} × ${x} first.`],[`Divide by ${p}`,"The top number multiplies."]],a:`${m} × ${p} = ?`,ans:pr}),
+       stp(r,{p:"Last step?",good:`Subtract ${b}`,bad:[[`Add ${b}`,"The expression says minus."],["Nothing, we're done",`The − ${b} is still there.`]],a:`${pr} − ${b} = ?`,ans})],r)}
+  if(v==="two"){const a=pick(r,[8.3,4.5,2.4,6.2,1.5,3.6,7.5]),b=pick(r,[2.4,1.2,0.5,3.5,1.8,2.5]),x=int(r,2,6),y=int(r,2,5),plus=o.plus??r()<0.5,s=plus?1:-1,A=RD(a*x),B=RD(b*y),ans=RD(A+s*B);
+    return item("t5q_eval","Challenge",`Evaluate ${fmt(a)}x ${plus?"+":"−"} ${fmt(b)}y when x = ${x} and y = ${y}.`,fmt(ans),[[fmt(RD(A-s*B)),"Check the sign between the terms."],[fmt(RD(a*y+s*b*x)),`x = ${x} goes with the x-term and y = ${y} with the y-term.`],[fmt(RD(a+x+s*(b+y))),"A number next to a variable means multiply."],[fmt(RD(A+s*b*y*10)),"Check the decimal point in the second product."]],
+      [stp(r,{p:"What do we do first?",good:"Replace x and y with their values and multiply each term",bad:[["Add the coefficients first","x-terms and y-terms aren't like terms."],["Multiply x and y together","Each variable goes with its own term."]],a:`${fmt(a)} × ${x} = ?`,ans:A}),
+       stp(r,{p:"Now the y-term?",good:`Multiply ${fmt(b)} × ${y}`,bad:[[`Add ${fmt(b)} + ${y}`,"A number next to a variable means multiply."],["Skip it","Every term counts."]],a:`${fmt(b)} × ${y} = ?`,ans:B}),
+       stp(r,{p:"Last step?",good:plus?"Add the two products":"Subtract the second product from the first",bad:[[plus?"Subtract them":"Add them","Use the sign that's between the terms."],["Multiply them","The terms are joined by + or −."]],a:`${fmt(A)} ${plus?"+":"−"} ${fmt(B)} = ?`,ans})],r)}
+  if(v==="fracsum"){const[p1,q1]=pick(r,[[1,2],[1,4],[3,4],[2,3],[1,3]]),k=int(r,1,4),x=q1*k*(p1===1?int(r,1,2):1),[p2,q2]=pick(r,[[1,8],[3,8],[1,5],[2,5],[1,6],[5,6],[1,3],[3,4]]);
+    const W=RD(p1*x/q1),ans=RD(W+p2/q2),num=Math.round(ans*q2);
+    const bad=[[MX(RD(p1*x+p2/q2)),`${FRs(p1,q1)}x means multiply by ${p1} AND divide by ${q1}.`],[MX(RD(W-p2/q2)),"The expression adds the fraction."],[N(RD(num/q1),"f"),`Writing ${MX(ans)} as an improper fraction keeps the denominator ${q2}.`],[MX(RD(x/q1+p2/q2)),`Multiply by the top number ${p1} too.`]];
+    if(q1===q2||num/q1===ans)bad.splice(2,1,[N(RD((p2+W)/(q2+1)),"f"),"Add the whole number to the fraction; don't add tops and bottoms."]);
+    return item("t5q_eval","Challenge",`Evaluate ${FRs(p1,q1)}x + ${FRs(p2,q2)} when x = ${x}.`,MX(ans),bad,
+      [stp(r,{p:`How do we find ${FRs(p1,q1)} of ${x}?`,good:`Divide ${x} by ${q1}, then multiply by ${p1}`,bad:[[`Add ${FRs(p1,q1)} to ${x}`,"A number next to a variable means multiply."],[`Multiply ${x} by ${q1}`,"The bottom number divides."]],a:`${FRs(p1,q1)} × ${x} = ?`,ans:W}),
+       stp(r,{p:`Now add ${FRs(p2,q2)}. What does the answer look like?`,good:`A whole number plus a fraction makes a mixed number`,bad:[["Add the tops and the bottoms","A whole number plus a fraction is just a mixed number."],[`Change the denominator to ${q1}`,`The fraction ${FRs(p2,q2)} keeps its denominator ${q2}.`]],t:`${W} + ${FRs(p2,q2)} = ${MX(ans)}. As an improper fraction: ${W} × ${q2} + ${p2} = ${num}, over ${q2}.`,a:`${W} + ${FRs(p2,q2)} = ? <span class="note">(a mixed number like 2 1/8 or a fraction is fine)</span>`,ans})],r)}
+  if(v==="fracx"){const[a1,b1,a2,b2]=pick(r,[[3,4,2,3],[2,5,5,6],[3,8,4,9],[5,6,3,10],[4,7,7,8],[2,3,9,10],[3,5,5,9],[1,2,4,5]]),c=int(r,1,9),P=RD(a1*a2/(b1*b2)),ans=RD(P+c);
+    return item("t5q_eval","Challenge",`Evaluate ${FRs(a1,b1)}x + ${c} when x = ${FRs(a2,b2)}.`,MX(ans),[[MX(RD(a1/b1+a2/b2+c)),"x is multiplied by the fraction, not added."],[MX(RD(a1*b2/(b1*a2)+c)),"Multiply by x; don't divide by it."],[MX(RD(P*c)),`The ${c} is added at the end.`],[MX(RD(c-P)),"The expression adds the product."]],
+      [stp(r,{p:"How do we multiply two fractions?",good:"Multiply the tops, multiply the bottoms, then simplify",bad:[["Find a common denominator first","That's for adding fractions."],["Flip the second fraction","Flipping is for dividing."]],t:`${FRs(a1,b1)} × ${FRs(a2,b2)} = ${FRs(a1*a2,b1*b2)}, which simplifies.`,a:`${FRs(a1,b1)} × ${FRs(a2,b2)} = ? <span class="note">(simplest form)</span>`,ans:P}),
+       stp(r,{p:"Now?",good:`Add ${c}`,bad:[[`Multiply by ${c}`,"The expression says + "+c+"."],["Nothing",`The + ${c} is still left.`]],a:`${N(P,"f")} + ${c} = ?`,ans})],r)}
+  const S=pick(r,[["almonds","cashews","d","c",9.99,12.99],["walnuts","pecans","w","p",8.49,10.99],["apples","grapes","a","g",1.99,3.49],["peanuts","pistachios","n","s",4.99,11.49]]),[u,w,X,Y,p1,p2]=S,m=int(r,2,5),n=int(r,2,4),A=RD(p1*m),B=RD(p2*n),ans=RD(A+B);
+  return item("t5q_eval","Word",`The expression ${p1}${X} + ${p2}${Y} gives the total cost, in dollars, of ${X} pounds of ${u} and ${Y} pounds of ${w}. How much does it cost to buy ${m} pounds of ${u} and ${n} pounds of ${w}?`,money(ans),
+    [[money(RD(p1*n+p2*m)),`${X} is the pounds of ${u}, so ${m} goes with $${p1}.`],[money(RD((p1+p2)*(m+n))),"Each price multiplies only its own pounds."],[money(A),`Add the cost of the ${w} too.`],[money(RD(p1+p2)),"Multiply each price by the number of pounds."]],
+    [stp(r,{p:`What do we replace ${X} with?`,good:`${m}, the pounds of ${u}`,bad:[[`${n}`,`${n} is the pounds of ${w}.`],[`${p1}`,"That's the price per pound."]],a:`${p1} × ${m} = ?`,ans:A}),
+     stp(r,{p:`And ${Y}?`,good:`${n}, the pounds of ${w}`,bad:[[`${m}`,`${m} is the pounds of ${u}.`],[`${p2}`,"That's the price per pound."]],a:`${p2} × ${n} = ?`,ans:B}),
+     stp(r,{p:"Last step?",good:"Add the two costs",bad:[["Multiply them","Total cost means add."],["Subtract them","Total cost means add."]],a:`${fmt(A)} + ${fmt(B)} = ?`,ans,tol:0.005})],r)},
+
+t5q_write(r,o){const v=o.v||pick(r,VARS.t5q_write);const L=pick(r,["g","x","n","m","k"]);
+  if(v==="group"){const c1=int(r,2,9),c2=int(r,2,9),a=int(r,2,9),good=[a,c1+c2],vs=[L,""];
+    return item("t5q_write","Basic",`Write an equivalent expression: ${c1} + (${c2} + ${a}${L})`,E(good,vs),bads(good,[[[a+c1+c2,0],`${a}${L} and the constants aren't like terms.`],[[a,c2],`Add the ${c1} to the ${c2}.`],[[a*c1,c2],"The parentheses only group; nothing multiplies here."],[[a,c1*c2],"Add the constants; don't multiply them."]],vs),
+      [stp(r,{p:"Which property lets us move the parentheses?",good:"The Associative Property of Addition",bad:[["The Distributive Property","Nothing is multiplying the parentheses."],["The Identity Property","Adding 0 isn't happening here."]],t:`(${c1} + ${c2}) + ${a}${L}: now the constants sit together.`,a:`${c1} + ${c2} = ?`,ans:c1+c2})],r)}
+  if(v==="assoc"){const b=int(r,2,12),a=int(r,2,7),good=[a+1,b],vs=[L,""];
+    return item("t5q_write","Basic",`Write an equivalent expression: (${L} + ${b}) + ${a}${L}`,E(good,vs),bads(good,[[[a,b],`${L} by itself is 1${L}, so it adds to the ${a}${L}.`],[[a+1+b,0],`${L}-terms and constants aren't like terms.`],[[a+1,b+a],"Only the coefficients of like terms add."],[[a*b+1,0],"Nothing is multiplied here."]],vs),
+      [stp(r,{p:`What is the coefficient of ${L} by itself?`,good:`1, because ${L} = 1${L}`,bad:[["0",`${L} means one ${L}.`],[`${b}`,`${b} is a constant, not ${L}'s coefficient.`]],t:`Regroup: (${L} + ${a}${L}) + ${b}.`,a:`1 + ${a} = ?`,ans:a+1})],r)}
+  if(v==="two"){const a=int(r,2,9),b=int(r,4,9),c=int(r,1,9);let d;do{d=int(r,1,8)}while(d===b);const good=[a,b-d,c],vs=["x","y",""];
+    return item("t5q_write","Basic",`Write an equivalent expression: ${a}x + ${b}y + ${c} − ${d}y`,E(good,vs),bads(good,[[[a,b+d,c],`The minus sign stays with the ${d}y.`],[[a+b-d,0,c],"x-terms and y-terms aren't like terms."],[[a,b-d,c-d],`${d}y is a y-term, not a constant.`],[[a,b-d-c,0],"Constants and y-terms aren't like terms."]],vs),
+      [stp(r,{p:"Which terms can combine?",good:"The two y-terms",bad:[["The x-term and a y-term","Different variables aren't like terms."],["Every term","Only like terms combine."]],a:`${b}y − ${d}y = ?y <span class="note">(type the coefficient)</span>`,ans:b-d})],r)}
+  if(v==="reorder"){const b=int(r,2,9),c=int(r,2,12);
+    return item("t5q_write","Basic",`Which expression is equivalent to x − ${b}y + ${c}?`,`${c} + x − ${b}y`,[[`${c} − x + ${b}y`,"Each sign moves with the term right after it."],[`x + ${b}y + ${c}`,`The minus belongs to ${b}y.`],[`${b}y − x + ${c}`,`The minus belongs to ${b}y, not to x.`],[`${c} − x − ${b}y`,"x is positive in the original."]],
+      [stp(r,{p:"Which property lets us change the order of terms?",good:"The Commutative Property of Addition",bad:[["The Distributive Property","Nothing is multiplying a group."],["The Associative Property","That changes grouping, not order."]],t:`Think of it as x + (−${b}y) + ${c}. Each term keeps its own sign when it moves.`,a:`What is the coefficient of y? (include the sign)`,ans:-b})],r)}
+  if(v==="paren"){const L2=pick(r,["y","n","t"]),c=int(r,4,12);let d;do{d=int(r,1,9)}while(d===c);const good=[1,c-d],vs=[L2,""];
+    return item("t5q_write","Basic",`Write an equivalent expression: ${c} + (${L2} − ${d})`,E(good,vs),bads(good,[[[1,c+d],`The minus stays with the ${d}.`],[[c-d,0],`${L2} and the constants aren't like terms.`],[[-1,c-d],`${L2} is positive here.`],[[1,d-c],`It's ${c} − ${d}, not ${d} − ${c}.`]],vs),
+      [stp(r,{p:"Can we drop the parentheses?",good:"Yes, adding a group adds each term, keeping its sign",bad:[["No, we must distribute a number","Nothing multiplies the parentheses."],["Yes, and every sign flips","Signs flip only when SUBTRACTING a group."]],t:`${c} + ${L2} − ${d}. Now combine the constants.`,a:`${c} − ${d} = ?`,ans:c-d})],r)}
+  if(v==="fracgroup"){const q=pick(r,[8,6,10,5,9]);let p1,p2;do{p1=int(r,1,q-1);p2=int(r,1,q-1)}while(p1+p2>=q);const[e1,e2]=pick(r,[[4,5],[2,3],[3,4],[1,2],[3,7]]),B=L==="x"?"b":L;
+    const cf=N(RD((p1+p2)/q),"f"),k=FRs(e1,e2),ans=`${cf}${B} + ${k}`;
+    return item("t5q_write","Challenge",`Write an equivalent expression: ${FRs(p1,q)}${B} + (${FRs(p2,q)}${B} + ${k})`,ans,[[`${FRs(p1+p2,2*q)}${B} + ${k}`,"Same denominators: add the tops and keep the bottom."],[`${(([n,d])=>d===1?(n===1?"":fmt(n)):FRs(n,d))(frB(RD((p1+p2)/q+e1/e2)))}${B}`,"The constant isn't a like term with the "+B+"-terms."],[`${cf}${B}`,"The constant term is still part of the expression."],[`${cf}${B} + ${FRs(e1,e2*2)}`,"The constant doesn't change."]],
+      [stp(r,{p:"How do we add fractions with the same denominator?",good:"Add the numerators and keep the denominator",bad:[["Add the tops and add the bottoms","The denominator stays the same."],["Multiply them","Like terms are added."]],t:`(${FRs(p1,q)} + ${FRs(p2,q)})${B} + ${k}`,a:`${FRs(p1,q)} + ${FRs(p2,q)} = ?`,ans:RD((p1+p2)/q)})],r)}
+  if(v==="select2"){let a,b,c,d,A,B,g;do{a=int(r,4,14);c=int(r,2,6);b=int(r,1,9);d=int(r,b+2,16);A=a+c;B=d-b;g=gcd(A,B)}while(g<2||B<=0);
+    const F=`${g}(${E([A/g,B/g],XC)})`,good=`${E([A,B],XC)} and ${F}`;
+    return item("t5q_write","Challenge",`Which choice lists ALL the expressions equivalent to ${ex([[a,"x"],[-b,""],[c,"x"],[d,""]])}?`,good,[[`${E([A,B],XC)} and ${g}(${E([A/g,B],XC)})`,`${g} times ${B} is ${g*B}, not ${B}.`],[`${E([A+b,d],XC)} and ${E([A,B],XC)}`,`${E([A+b,d],XC)} added the ${b} to the x-terms.`],[`${E([A,d+b],XC)} and ${g}(${E([A/g,(d+b)/g],XC)})`,`−${b} + ${d} is ${B}, not ${d+b}.`],[`${E([a-c,d+b],XC)} only`,"Keep each sign with its term."]].filter(x=>!x[0].includes(".")),
+      [stp(r,{p:"First simplify the original. How?",good:"Combine the x-terms and combine the constants",bad:[["Add every number","x-terms and constants aren't like terms."],["Distribute","There are no parentheses yet."]],a:`x-terms: ${a} + ${c} = ?`,ans:A}),
+       stp(r,{p:"Constants?",good:"Add them with their signs",bad:[["Drop the minus","The sign stays with its number."],["Subtract the bigger from the smaller","Keep track of each sign."]],a:`−${b} + ${d} = ?`,ans:B}),
+       stp(r,{p:`Now check ${F}. How?`,good:"Distribute and see if it matches",bad:[["Compare the first numbers only","Every term has to match."],["It can't be equivalent with parentheses","Expanding shows whether it matches."]],a:`${g} × ${B/g} = ?`,ans:B})],r)}
+  const M=pick(r,[["baseballs","softballs","b","s",5.25,6.5,"ounces"],["notebooks","binders","n","b",1.75,4.5,"dollars"],["apples","oranges","a","r",0.25,0.4,"pounds"],["tennis balls","golf balls","t","g",2.1,1.6,"ounces"]]),[o1,o2,X,Y,w1,w2,un]=M,cost=un==="dollars";
+  return item("t5q_write","Word",`Which expression gives the total ${cost?"cost":"weight"} of ${X} ${o1} that ${cost?"cost":"weigh"} ${cost?"$"+w1.toFixed(2):fmt(w1)+" "+un} each and ${Y} ${o2} that ${cost?"cost":"weigh"} ${cost?"$"+w2.toFixed(2):fmt(w2)+" "+un} each?`,`${fmt(w1)}${X} + ${fmt(w2)}${Y}`,
+    [[`${fmt(w2)}${X} + ${fmt(w1)}${Y}`,`${X} counts the ${o1}, so it goes with ${fmt(w1)}.`],[`${fmt(w1)}${X} − ${fmt(w2)}${Y}`,"Total means add."],[`${fmt(RD(w1+w2))}(${X} + ${Y})`,"That would make every item weigh the same amount."]],
+    [stp(r,{p:`What does ${fmt(w1)}${X} mean?`,good:`${fmt(w1)} for each of the ${X} ${o1}`,bad:[[`${fmt(w1)} for all the ${o2}`,`${X} stands for the number of ${o1}.`],[`${fmt(w1)} plus ${X}`,"A number next to a variable means multiply."]],a:`What would 4 ${o1} ${cost?"cost":"weigh"}?`,ans:RD(4*w1)})],r)},
+
+t5q_combine(r,o){const v=o.v||pick(r,VARS.t5q_combine);
+  if(v==="three"){const[A,B]=pick(r,[["a","b"],["m","n"],["p","q"],["x","y"]]),p=int(r,2,9),q=int(r,2,9),s=int(r,2,9),c=int(r,1,9),good=[p+q,s,c],vs=[A,B,""];
+    return item("t5q_combine","Basic",`Simplify: ${p}${A} + ${c} + ${q}${A} + ${s}${B}`,E(good,vs),bads(good,[[[p+q+s,0,c],`${A}-terms and ${B}-terms aren't like terms.`],[[p+q,s+c,0],`${c} is a constant, not a ${B}-term.`],[[p+q+c,s,0],`${c} is a constant, not an ${A}-term.`],[[p*q,s,c],"Combining like terms adds the coefficients."]],vs),
+      [stp(r,{p:"Which terms are like terms?",good:`${p}${A} and ${q}${A}`,bad:[[`${q}${A} and ${s}${B}`,"Different variables aren't like terms."],[`${c} and ${s}${B}`,"A constant has no variable."]],a:`${p}${A} + ${q}${A} = ?${A} <span class="note">(type the coefficient)</span>`,ans:p+q})],r)}
+  if(v==="const"){const[A,B]=pick(r,[["c","d"],["m","n"],["x","y"],["r","s"]]),c1=int(r,2,9),p=int(r,2,12),q=int(r,2,9);let c2;do{c2=int(r,1,9)}while(c2===c1);const good=[p,q,c2-c1],vs=[A,B,""];
+    return item("t5q_combine","Basic",`Simplify: −${c1} + ${p}${A} + ${q}${B} + ${c2}`,E(good,vs),bads(good,[[[p,q,c1+c2],`The ${c1} is negative.`],[[p,q,c1-c2],`It's −${c1} + ${c2}.`],[[p+q,0,c2-c1],"Different variables aren't like terms."],[[p,q+c2-c1,0],`Constants aren't ${B}-terms.`]],vs),
+      [constStep(r,-c1,c2)],r)}
+  if(v==="negfrac"){const c1=int(r,2,12),c2=int(r,2,9),[p,q]=pick(r,[[1,2],[1,3],[3,4],[2,3],[1,4]]),k=int(r,1,4),cx=RD(-(p/q+k)),C=c1+c2;
+    const good=`${C} − ${N(-cx,"f")}x`;
+    return item("t5q_combine","Challenge",`Simplify: ${c1} + (−${FRs(p,q)}x) + ${c2} + (−${k}x)`,good,[[`${C} + ${N(-cx,"f")}x`,"Both x-terms are negative, so the total is negative."],[`${C} − ${N(RD(k-p/q),"f")}x`,"Both x-terms are negative: add their sizes."],[`${N(RD(C+cx),"f")}x`,"Constants and x-terms aren't like terms."],[`${c1-c2} − ${N(-cx,"f")}x`,`${c2} is positive, so add it.`]],
+      [stp(r,{p:"What happens when you add two negative x-terms?",good:"The result is negative and bigger in size",bad:[["They cancel","Two negatives don't cancel; they add up."],["The result is positive","Adding negatives stays negative."]],t:`−${FRs(p,q)}x + (−${k}x): add the sizes ${FRs(p,q)} + ${k}, keep the minus.`,a:`−${FRs(p,q)} + (−${k}) = ?`,ans:cx}),
+       stp(r,{p:"Now the constants?",good:"Add them",bad:[["Subtract them","Both are positive."],["Attach them to x","Constants stay separate."]],a:`${c1} + ${c2} = ?`,ans:C})],r)}
+  const[A,B]=pick(r,[["e","f"],["a","b"],["m","n"],["x","y"]]),a=pick(r,[1.3,2.5,0.7,1.6,3.2]),d=pick(r,[3.5,1.4,2.2,0.9]),bb=int(r,3,9),c=int(r,1,bb-1),g=int(r,2,9),good=[RD(a+d),c-bb,-g],vs=[A,B,""];
+  return item("t5q_combine","Challenge",`Simplify: ${fmt(a)}${A} − ${bb}${B} + ${c}${B} + ${fmt(d)}${A} − ${g}`,E(good,vs),bads(good,[[[RD(a+d),bb-c,-g],`It's −${bb}${B} + ${c}${B}: the result is negative.`],[[RD(a+d),-(bb+c),-g],`The ${c}${B} is positive.`],[[RD(a+d),c-bb,g],`The ${g} is subtracted.`],[[RD(a+d+c-bb),0,-g],"Different variables aren't like terms."]],vs),
+    [stp(r,{p:`First, the ${A}-terms?`,good:"Add their decimal coefficients",bad:[["Multiply them","Like terms add."],[`Add them to the ${B}-terms`,"Different variables aren't like terms."]],a:`${fmt(a)} + ${fmt(d)} = ?`,ans:RD(a+d)}),
+     stp(r,{p:`Now the ${B}-terms?`,good:"Combine them, keeping each sign",bad:[["Add them as positives","The minus belongs to its term."],["Leave them","They're like terms."]],a:`−${bb} + ${c} = ?`,ans:c-bb})],r)},
+
+t5q_expand(r,o){const v=o.v||pick(r,VARS.t5q_expand);
+  const P=(k,ts,vs)=>{const good=ts.map(t=>k*t);return{good,q:`${k===-1?"−":fmt(k)}(${E(ts,vs)})`}};
+  const steps=(k,ts,vs)=>[stp(r,{p:"How do we expand?",good:`Multiply ${fmt(k)} by EVERY term inside`,bad:[["Multiply only the first term","The outside number multiplies each term."],["Add the outside number","Next to parentheses means multiply."]],t:k<0?"The outside number is negative, so every sign inside flips.":"",a:`${fmt(k)} × ${fP(ts[0])} = ?`,ans:k*ts[0]}),
+    stp(r,{p:"Next term?",good:"Multiply it by the outside number too, using the sign rules",bad:[["Keep it the same","Every term gets multiplied."],["Add the outside number to it","It's multiplication."]],a:`${fmt(k)} × ${fP(ts[ts.length-1])} = ?`,ans:k*ts[ts.length-1]})];
+  if(v==="bin"){const L=pick(r,["n","p","x","t","w"]),k=int(r,2,12),b=o.neg??r()<0.5?-int(r,2,9):int(r,2,9),ts=[1,b],vs=[L,""],{good,q}=P(k,ts,vs);
+    return item("t5q_expand","Basic",`Write the expanded form: ${q}`,E(good,vs),bads(good,[[[k,b],`Multiply ${k} by BOTH terms.`],[[k,-k*b],"Check the sign of the second term."],[[k+1,k*b],`${L} alone is 1${L}, so ${k} × ${L} = ${k}${L}.`],[[1,k*b],`Multiply ${k} by ${L} too.`]],vs),steps(k,ts,vs),r)}
+  if(v==="tri"){const[A,B]=pick(r,[["d","e"],["g","h"],["a","b"],["m","n"]]),k=o.k??(r()<0.5?-int(r,2,9):int(r,2,9)),c=nz(r,-6,6),a=int(r,1,8),b=int(r,2,8)*(r()<0.3?-1:1);
+    const constFirst=r()<0.5,ts=constFirst?[c,a,b]:[a,b,c],vs=constFirst?["",A,B]:[A,B,""],{good,q}=P(k,ts,vs);
+    const flip=good.map((g,i)=>i===2?-g:g),onlyTwo=good.map((g,i)=>i===2?ts[2]:g),noSign=good.map(g=>Math.abs(g));
+    return item("t5q_expand","Challenge",`Write the expanded form: ${q}`,E(good,vs),bads(good,[[flip,"Check the sign of the last term."],[onlyTwo,`Multiply ${fmt(k)} by ALL three terms.`],[noSign,k<0?`${fmt(k)} is negative, so the signs change.`:"Keep each sign."],[ts.map((t,i)=>i===0?k*t:t),`Multiply ${fmt(k)} by every term.`]],vs),
+      [steps(k,ts,vs)[0],stp(r,{p:"Second term?",good:"Multiply by the outside number",bad:[["Copy it","Every term gets multiplied."],["Skip it","Every term gets multiplied."]],a:`${fmt(k)} × ${fP(ts[1])} = ?`,ans:k*ts[1]}),steps(k,ts,vs)[1]],r)}
+  if(v==="var"){const L=pick(r,["x","a","m"]),M=pick(r,["y","b","n"]),a=int(r,2,9),b=int(r,2,9),q=`${L}(${a} + ${b}${M})`,good=`${a}${L} + ${b}${L}${M}`;
+    return item("t5q_expand","Challenge",`Write the expanded form: ${q}`,good,[[`${a}${L} + ${b}${M}`,`${L} multiplies the ${b}${M} too.`],[`${a+b}${L}${M}`,`${a}${L} and ${b}${L}${M} aren't like terms.`],[`${a} + ${b}${L}${M}`,`${L} multiplies the ${a} too.`],[`${a}${L} + ${b}${M}${M}`,`It's ${L} times ${M}, so ${L}${M}.`]],
+      [stp(r,{p:`What does ${L}(...) mean?`,good:`Multiply ${L} by each term inside`,bad:[[`Add ${L} to each term`,"Next to parentheses means multiply."],["Multiply only the first term","Every term gets multiplied."]],t:`${L} · ${a} = ${a}${L} and ${L} · ${b}${M} = ${b}${L}${M}.`,a:`What is the coefficient of ${L}${M}?`,ans:b})],r)}
+  const k=int(r,2,9),b=nz(r,-5,5),c=int(r,2,9),ts=[-1,b,c],vs=["x","y",""],{good,q}=P(k,ts,vs);
+  return item("t5q_expand","Basic",`Write the expanded form: ${q}`,E(good,vs),bads(good,[[[k,k*b,k*c],"−x is −1x, so it stays negative."],[[-1,b,k*c],`Multiply ${k} by ALL three terms.`],[[-k,k*b,c],`Multiply ${k} by the ${c} too.`],[[-k,b,k*c],`Multiply ${k} by the y-term too.`]],vs),
+    [stp(r,{p:"What is −x times "+k+"?",good:`−${k}x, since −x is −1x`,bad:[[`${k}x`,"A negative times a positive is negative."],["−x","Multiply by "+k+"."]],a:`${k} × (−1) = ?`,ans:-k}),steps(k,ts,vs)[1]],r)},
+
+t5q_simp(r,o){const v=o.v||pick(r,VARS.t5q_simp);const L=o.L||pick(r,["a","b","m","n","k","r","v","x"]),vs=[L,""];
+  let pre=null,k,a,b,post=null,inner="vb";
+  for(let t=0;t<60;t++){
+    if(v==="cplus"){pre=["c",int(r,1,9)];k=int(r,2,9);a=int(r,1,10);b=nz(r,-10,10)}
+    if(v==="vafter"){k=sg(r)*int(r,2,9);a=int(r,1,9)*(r()<0.3?-1:1);b=nz(r,-10,10);post=["v",nz(r,-9,10)]}
+    if(v==="vbefore"){pre=["v",nz(r,-10,10)];k=int(r,2,9)*(r()<0.4?-1:1);a=int(r,1,10)*(r()<0.3?-1:1);b=nz(r,-10,10);inner=r()<0.5?"bv":"vb"}
+    if(v==="negk"){k=-int(r,2,9);a=int(r,1,8)*(r()<0.3?-1:1);b=nz(r,-9,9);if(r()<0.5)post=["c",nz(r,-9,9)];else pre=["v",nz(r,-10,10)];inner=r()<0.5?"bv":"vb"}
+    if(v==="minus"){k=-1;a=r()<0.5?1:int(r,2,6);b=nz(r,-10,10);pre=r()<0.5?["v",nz(r,-10,10)]:["c",int(r,1,9)]}
+    const A=k*a+((pre&&pre[0]==="v")?pre[1]:0)+((post&&post[0]==="v")?post[1]:0),B=k*b+((pre&&pre[0]==="c")?pre[1]:0)+((post&&post[0]==="c")?post[1]:0);
+    if(A!==0&&B!==0&&!(pre&&pre[0]==="v"&&pre[1]===-k*a))break}
+  const trm=(t,first)=>{const[c0,kind]=[t[1],t[0]],s=E([c0],[kind==="v"?L:""]);return first?s:(c0<0?" − "+s.slice(1):" + "+s)};
+  const inside=inner==="vb"?E([a,b],vs):E([b,a],["",L]);
+  const par=(k===-1?"−":k===1?"":fmt(k))+`(${inside})`;
+  let q="";if(pre)q=trm(pre,true)+(k<0?" − "+(k===-1?"":fmt(-k))+`(${inside})`:" + "+par);else q=par;if(post)q+=trm(post,false);
+  const xv=(pre&&pre[0]==="v"?pre[1]:0)+(post&&post[0]==="v"?post[1]:0),xc=(pre&&pre[0]==="c"?pre[1]:0)+(post&&post[0]==="c"?post[1]:0);
+  const A=k*a+xv,B=k*b+xc,good=[A,B];
+  const list=[[[k*a+xv,b+xc],`Multiply ${fmt(k)} by BOTH terms in the parentheses.`],[[k*a+xv,-k*b+xc],"Check the sign of the second product."],[[A+B,0],`${L}-terms and constants aren't like terms.`]];
+  if(k<0)list.push([[-k*a+xv,-k*b+xc],k===-1?"Subtracting a group flips EVERY sign inside.":`Multiply by ${fmt(k)}, a negative number.`]);
+  if(xv)list.push([[k*a-xv,B],"Keep the sign of the term outside the parentheses."]);
+  if(xc)list.push([[A,k*b-xc],"Keep the sign of the constant outside the parentheses."]);
+  if(pre&&pre[0]==="c"&&k>0)list.push([[(k+pre[1])*a,(k+pre[1])*b],`Multiply before adding: ${pre[1]} + ${k} can't be done first.`]);
+  const st=[stp(r,{p:"What should we do first?",good:k===-1?"Distribute the minus sign: subtract each term inside":`Distribute ${fmt(k)} to each term in the parentheses`,bad:[["Combine the terms outside the parentheses first","Clear the parentheses first (order of operations)."],["Add the outside number to the parentheses","A number next to parentheses multiplies."]],t:k===-1?"−(…) means −1 × (…), so every sign inside flips.":"",a:`${fmt(k)} × ${a===1?L:fP(a)+L} = ?${L} <span class="note">(type the coefficient)</span>`,ans:k*a}),
+    stp(r,{p:"And the other term inside?",good:"Multiply it too, using the sign rules",bad:[["Copy it as is","Every term inside gets multiplied."],["Drop it","Every term inside gets multiplied."]],a:`${fmt(k)} × ${fP(b)} = ?`,ans:k*b})];
+  if(xv)st.push(stp(r,{p:`Now combine the ${L}-terms.`,good:"Add the coefficients, keeping each sign",bad:[["Multiply them","Like terms add."],["Add them to the constant","Different kinds of terms."]],a:`${fmt(k*a)} + ${fP(xv)} = ?`,ans:A}));
+  if(xc)st.push(stp(r,{p:"Now combine the constants.",good:"Add them, keeping each sign",bad:[["Multiply them","Like terms add."],[`Join them to the ${L}-term`,"Constants stay separate."]],a:`${fmt(k*b)} + ${fP(xc)} = ?`,ans:B}));
+  return item("t5q_simp","Challenge",`Simplify ${q}`,E(good,vs),bads(good,list,vs),st,r)}
 });
+
 })();
 
 // Topic 6: Solve Problems Using Equations and Inequalities
